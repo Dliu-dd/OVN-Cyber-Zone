@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Company - Setup OTP</title>
+    <link href="/static/style/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="m-5 p-5">
+      <h1 class="text-center mb-4">Setup OTP</h1>
+      <div class="border border-secondary rounded mx-5 p-4">
+        <div class="d-flex justify-content-center my-3" style="width: 3;">
+          <img width="230" src="data:image/png;base64,{{ b64_qrcode }}">
+        </div>
+        <a href="/verify-otp/" class="container-fluid btn btn-outline-secondary" type="button">Verify OTP</a>
+      </div>
+    </div>
+
+    <script src="/static/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Company</title>
+    <link href="/static/style/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="m-5 p-5">
+      <h1 class="text-center mb-4">Project Company - Admin Panel</h1>
+      <div class="m-5 p-4">
+        <table class="table table-bordered mb-4">
+          <thead>
+            <tr class="text-center">
+              <th>Username</th>
+              <th>Status</th>
+              <th>Start Working Time</th>
+              <th>Cumulative Working Time</th>
+              <th>Clean</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+            <tr class="text-center">
+              <td>{{ user.username }}</td>
+              <td>{{ 'Working' if user.start_work else 'Resting' }}</td>
+              <td>{{ user.start_work.strftime('%Y/%m/%d %H:%M:%S') if user.start_work else 'Null' }}</td>
+              <td>{{ user.work_time // 3600 }} hours {{ (user.work_time % 3600) // 60 }} minutes {{ user.work_time % 60 }} seconds</td>
+              <td>
+                <a type="button" href="/admin/{{ user.id }}/clean/" class="btn btn-outline-secondary btn-sm">Clean</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="/static/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>

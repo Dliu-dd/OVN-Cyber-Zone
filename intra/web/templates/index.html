@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Company</title>
+    <link href="/static/style/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="m-5 p-5">
+      <h1 class="text-center mb-4">Porject Company - User Profile</h1>
+      <div class="m-5 p-4">
+        <table class="table table-bordered mb-4">
+          <tbody>
+            <tr>
+              <th class="col-3 ps-3 text-nowrap">Username</th>
+              <td class="text-center">{{ user.username }}</td>
+            </tr>
+            <tr>
+              <th class="col-3 ps-3 text-nowrap">Status</th>
+              <td class="text-center">{{ 'Working' if user.start_work else 'Resting' }}</td>
+            </tr>
+            <tr>
+              <th class="col-3 ps-3 text-nowrap">Start Working Time</th>
+              <td class="text-center">{{ user.start_work.strftime('%Y/%m/%d %H:%M:%S') if user.start_work else 'Null' }}</td>
+            </tr>
+            <tr>
+              <th class="col-3 ps-3 text-nowrap">Cumulative Working Time</th>
+              <td class="text-center">{{ user.work_time // 3600 }} hours {{ (user.work_time % 3600) // 60 }} minutes {{ user.work_time % 60 }} seconds</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="d-grid gap-2 pt-3">
+          <a href="/trigger-working/" class="btn btn-outline-secondary col-7 mx-auto" type="button">{{ 'Stop Working' if user.start_work else 'Start Working' }}</a>
+          {% if user.username == 'admin' %}
+          <a href="/admin/" class="btn btn-outline-secondary col-7 mx-auto" type="button">Admin Panel</a>
+          {% endif %}
+          <a href="/logout/" class="btn btn-outline-secondary col-7 mx-auto" type="button">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>

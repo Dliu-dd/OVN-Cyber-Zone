@@ -1,0 +1,15 @@
+zone "project.com" {
+    type forward;
+    forwarders { 203.66.30.1; };
+    forward only;
+};
+
+zone "in-addr.arpa" {
+    type master;
+    file "/var/cache/bind/empty";
+};
+
+zone "hackmd.com" {
+    type master;
+    file "/var/cache/bind/hackmd.com";
+};

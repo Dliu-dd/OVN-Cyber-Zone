@@ -1,0 +1,4 @@
+zone "project.com" {
+    type master;
+    file "/var/cache/bind/project.com";
+};
