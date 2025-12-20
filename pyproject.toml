@@ -1,0 +1,30 @@
+[project]
+name = "OVN-Cyber-Zone"
+version = "0.1.0"
+authors = [
+    {name = "Dliu-dd",email = "demi930426@gmail.com"}
+]
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "docker (>=7.1.0,<8.0.0)",
+    "lmdb (>=1.7.5,<2.0.0)",
+    "scapy (>=2.6.1,<3.0.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)"
+]
+
+[tool.poetry]
+packages = [
+    { include = "zone" },
+    { include = "tools" },
+    { include = "visual" }
+]
+
+[tool.poetry.scripts]
+zone = "zone.main:main"
+setup = "tools.setup:main"
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

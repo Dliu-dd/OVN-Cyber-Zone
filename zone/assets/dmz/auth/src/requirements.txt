@@ -1,0 +1,4 @@
+ovsdbapp
+netifaces
+numpy
+pycryptodome

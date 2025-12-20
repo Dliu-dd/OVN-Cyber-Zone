@@ -1,5 +1,0 @@
-FROM ubuntu:24.04
-
-RUN apt update && apt install -yq net-tools iputils-ping iproute2 curl dnsutils expect
-
-CMD ["sleep", "infinity"]

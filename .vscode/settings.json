@@ -1,6 +1,7 @@
 {
-    "files.exclude": {
-        "**/__pycache__": true,
-        "venv": true
-    }
+  "files.exclude": {
+    "**/__pycache__": true,
+    "poetry.lock": true,
+    ".venv": true
+  }
 }

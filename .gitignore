@@ -2,5 +2,11 @@
 .DS_Store
 
 # Python
-venv
 __pycache__
+
+# Poetry
+.venv
+poetry.lock
+
+# Custom
+dev

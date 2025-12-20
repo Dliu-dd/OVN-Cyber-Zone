@@ -1,0 +1,10 @@
+services:
+  pg:
+    image: postgres
+    container_name: ${COMPOSE_PROJECT_NAME}-pg
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: db
